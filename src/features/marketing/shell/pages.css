@@ -476,3 +476,16 @@
     padding-bottom: 96px;
   }
 }
+
+/* English layout: the hero copy sits at the start (left), so the shade moves with it. */
+.gg-en .gg-hero::after {
+  background:
+    linear-gradient(to right, rgb(23 18 14 / 0.62), rgb(23 18 14 / 0) 62%),
+    linear-gradient(to top, rgb(23 18 14 / 0.82), rgb(23 18 14 / 0) 62%);
+}
+.gg-en .gg-hero .gg-hero-in {
+  padding-inline: 20px;
+}
+.gg-en .gg-arrow {
+  display: inline-block;
+}
