@@ -6,6 +6,8 @@ import { COPY } from "../content";
 import { visibleRows } from "../pseo";
 import { hubPath, type PseoFamily, rowPath } from "../pseo/types";
 import { BookingDemo } from "./gg-extra";
+import "../motion/motion.css";
+import { MotionInit } from "../motion/motion-init";
 import "./gg.css";
 
 const head = Noto_Naskh_Arabic({
@@ -170,6 +172,7 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
   const waHref = `https://wa.me/${env.SALES_WHATSAPP_NUMBER}?text=${encodeURIComponent(c.hero.whatsapp)}`;
   return (
     <div className={`gg ${head.variable} ${body.variable}`} dir="rtl" lang="ar">
+      <MotionInit />
       {preview ? (
         <div className="gg-bannerlabel">
           <b>معاينة داخلية، مش منشورة.</b> التصميم على نمط GlossGenius، أضيق،
@@ -280,10 +283,10 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
           </ul>
         </section>
 
-        <section className="gg-sec gg-stats gg-rise">
+        <section className="gg-sec gg-stats">
           <div className="gg-w">
-            <h2 className="gg-h2 gg-serif">أرقام تقدر تتأكد منها.</h2>
-            <div className="grid">
+            <h2 className="gg-h2 gg-serif" data-reveal>أرقام تقدر تتأكد منها.</h2>
+            <div className="grid" data-reveal-group>
               <div>
                 <div className="gg-num">
                   ٥٠٠<sup>ج.م</sup>
@@ -311,11 +314,11 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
 
         <section className="gg-sec" id="how">
           <div className="gg-w">
-            <p className="gg-eyebrow">كيف يشتغل</p>
-            <h2 className="gg-h2 gg-serif">
+            <p className="gg-eyebrow" data-reveal>كيف يشتغل</p>
+            <h2 className="gg-h2 gg-serif" data-reveal>
               أربع خطوات، من الحجز لحد الإرجاع.
             </h2>
-            <div className="gg-steps">
+            <div className="gg-steps" data-reveal-group>
               {STEPS.map((s) => (
                 <div className="gg-step" key={s.n}>
                   <b className="gg-serif">{s.n}</b>
@@ -330,7 +333,7 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
         {/* Idea source: Cal.com (inline chips inside a big statement) */}
         <section className="gg-sec gg-statement">
           <div className="gg-w">
-            <p className="gg-serif gg-big">
+            <p className="gg-serif gg-big" data-reveal>
               العروسة اختارت <span className="gg-chip c1">فستان</span> وحددت{" "}
               <span className="gg-chip c2">يوم</span> والباقي{" "}
               <span className="gg-chip c3">✓ علينا</span>
@@ -341,9 +344,9 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
         {/* Idea source: Linear and Raycast (bento grid of unequal tiles) */}
         <section className="gg-sec" style={{ paddingTop: 0 }}>
           <div className="gg-w">
-            <p className="gg-eyebrow">في الداخل</p>
-            <h2 className="gg-h2 gg-serif">حاجات صغيرة بتفرق كل يوم.</h2>
-            <div className="gg-bento">
+            <p className="gg-eyebrow" data-reveal>في الداخل</p>
+            <h2 className="gg-h2 gg-serif" data-reveal>حاجات صغيرة بتفرق كل يوم.</h2>
+            <div className="gg-bento" data-reveal-group>
               <div className="bt big">
                 <h3 className="gg-serif">مفيش حجز مزدوج</h3>
                 <p>
@@ -383,13 +386,13 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
         {/* Idea source: BuildOps (one template per product area: eyebrow, outcome headline, feature tiles, screenshot, alternating sides) */}
         <section id="features">
           {AREAS.map((a, i) => (
-            <div className="gg-sec gg-area gg-rise" key={a.eyebrow}>
+            <div className="gg-sec gg-area" key={a.eyebrow}>
               <div className={`gg-w gg-area-in${i % 2 ? " flip" : ""}`}>
                 <div className="gg-area-txt">
-                  <p className="gg-eyebrow">{a.eyebrow}</p>
-                  <h2 className="gg-h2 gg-serif">{a.title}</h2>
+                  <p className="gg-eyebrow" data-reveal>{a.eyebrow}</p>
+                  <h2 className="gg-h2 gg-serif" data-reveal>{a.title}</h2>
                   <p className="gg-sub">{a.lead}</p>
-                  <ul className="gg-tiles">
+                  <ul className="gg-tiles" data-reveal-group>
                     {a.tiles.map((t) => (
                       <li key={t.t}>
                         <span aria-hidden="true">{t.i}</span>
@@ -407,7 +410,7 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
                 </div>
                 <div className="gg-area-vis">
                   {a.shot ? (
-                    <div className="gg-shot">
+                    <div className="gg-shot" data-reveal>
                       {/* biome-ignore lint/performance/noImgElement: static review asset */}
                       <img alt={a.alt} src={a.shot} />
                     </div>
@@ -426,10 +429,10 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
         </section>
 
         {/* Idea source: BuildOps (what makes us different: three bold-headed columns) */}
-        <section className="gg-sec gg-diff gg-rise">
+        <section className="gg-sec gg-diff">
           <div className="gg-w">
-            <h2 className="gg-h2 gg-serif">ليه Gateling مختلف.</h2>
-            <div className="gg-diff-grid">
+            <h2 className="gg-h2 gg-serif" data-reveal>ليه Gateling مختلف.</h2>
+            <div className="gg-diff-grid" data-reveal-group>
               {DIFF.map((d) => (
                 <div key={d.t}>
                   <h3 className="gg-serif">{d.t}</h3>
@@ -441,11 +444,11 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
         </section>
 
         {/* Idea source: BuildOps (built for the trades: one card per specialty) */}
-        <section className="gg-sec gg-built gg-rise">
+        <section className="gg-sec gg-built">
           <div className="gg-w">
-            <p className="gg-eyebrow">مصمّم لشغلك</p>
-            <h2 className="gg-h2 gg-serif">لكل نوع أتيليه، اللي يناسبه.</h2>
-            <div className="gg-built-grid">
+            <p className="gg-eyebrow" data-reveal>مصمّم لشغلك</p>
+            <h2 className="gg-h2 gg-serif" data-reveal>لكل نوع أتيليه، اللي يناسبه.</h2>
+            <div className="gg-built-grid" data-reveal-group>
               {BUILT.map((b) => (
                 <a className="gg-built-card" href="#start" key={b.t}>
                   <b className="gg-serif">{b.t}</b>
@@ -462,8 +465,8 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
         {/* Idea source: Cal.com (a working widget instead of a screenshot) */}
         <section className="gg-sec" style={{ paddingTop: 0 }}>
           <div className="gg-w">
-            <p className="gg-eyebrow">جرّبي بنفسك</p>
-            <h2 className="gg-h2 gg-serif">
+            <p className="gg-eyebrow" data-reveal>جرّبي بنفسك</p>
+            <h2 className="gg-h2 gg-serif" data-reveal>
               اضغطي على يوم، شوفي إيه اللي بيحصل.
             </h2>
             <BookingDemo />
@@ -487,7 +490,7 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
             ))}
           </div>
           <div className="gg-w">
-            <p className="gg-serif gg-edit-t">
+            <p className="gg-serif gg-edit-t" data-reveal>
               الفستان هو النجم. الباقي مسؤوليتنا.
             </p>
           </div>
@@ -496,11 +499,11 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
 
         <section className="gg-sec">
           <div className="gg-w">
-            <p className="gg-eyebrow">شغّال فعلاً في أتيليه</p>
-            <h2 className="gg-h2 gg-serif">
+            <p className="gg-eyebrow" data-reveal>شغّال فعلاً في أتيليه</p>
+            <h2 className="gg-h2 gg-serif" data-reveal>
               أول أتيليه شغّال بالنظام، فرعين: قويسنا وشبين الكوم.
             </h2>
-            <div className="gg-story">
+            <div className="gg-story" data-reveal>
               <div className="txt">
                 <blockquote className="gg-serif">
                   استبدلت الورق والمتابعة بالتليفون بالنظام، وقدّرت إن الوقت
@@ -531,9 +534,9 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
 
         <section className="gg-sec" id="pricing" style={{ paddingTop: 0 }}>
           <div className="gg-w">
-            <h2 className="gg-h2 gg-serif">{c.pricing.title}</h2>
+            <h2 className="gg-h2 gg-serif" data-reveal>{c.pricing.title}</h2>
             <p className="gg-sub">{c.pricing.lead}</p>
-            <div className="gg-price">
+            <div className="gg-price" data-reveal-group>
               <div>
                 <h3
                   className="gg-serif"
@@ -577,7 +580,7 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
         <section className="gg-close" id="start">
           <div className="gg-w">
             <h2 className="gg-serif">كفاية دفاتر. خلّي الأتيليه يشتغل لوحده.</h2>
-            <div className="gg-form-box">
+            <div className="gg-form-box" data-reveal>
               <h3
                 className="gg-serif"
                 style={{ margin: "0 0 6px", fontSize: "1.5rem" }}
@@ -598,7 +601,7 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
 
         <section className="gg-faq" id="faq">
           <div className="gg-w">
-            <h2 className="gg-h2 gg-serif" style={{ marginBottom: 20 }}>
+            <h2 className="gg-h2 gg-serif" data-reveal style={{ marginBottom: 20 }}>
               {c.faq.title}
             </h2>
             {c.faq.items.map((f) => (

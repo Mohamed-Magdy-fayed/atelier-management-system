@@ -1,0 +1,192 @@
+/*
+ * Marketing motion. Subtle on purpose: short distances, one easing, nothing
+ * loops except the existing logo marquee and phone demo. Every rule sits behind
+ * prefers-reduced-motion: no-preference, so reduced-motion users get the plain page.
+ */
+:root {
+  --mo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- scroll entrances (classes added by motion-init.tsx) ----
+     Hidden only once JS has marked what is already on screen (.is-seen);
+     .is-in plays the entrance once. Animations, not transitions, so hover
+     transitions on the same elements stay instant. */
+  html[data-motion="on"] [data-reveal]:not(.is-in):not(.is-seen),
+  html[data-motion="on"] [data-reveal-group]:not(.is-in):not(.is-seen) > * {
+    opacity: 0;
+  }
+  html[data-motion="on"] [data-reveal].is-in,
+  html[data-motion="on"] [data-reveal-group].is-in > * {
+    animation: mo-rise 0.8s var(--mo-ease) both;
+  }
+  html[data-motion="on"] [data-reveal-group].is-in > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+  html[data-motion="on"] [data-reveal-group].is-in > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+  html[data-motion="on"] [data-reveal-group].is-in > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+  html[data-motion="on"] [data-reveal-group].is-in > :nth-child(5) {
+    animation-delay: 280ms;
+  }
+  html[data-motion="on"] [data-reveal-group].is-in > :nth-child(6) {
+    animation-delay: 350ms;
+  }
+  html[data-motion="on"] [data-reveal-group].is-in > :nth-child(n + 7) {
+    animation-delay: 400ms;
+  }
+
+  /* ---- first-load entrance for page headers and heroes ---- */
+  .mo-in {
+    animation: mo-rise 0.8s var(--mo-ease) both;
+    animation-delay: calc(var(--d, 0) * 90ms + 80ms);
+  }
+  @keyframes mo-rise {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  /* ---- hover and press ---- */
+  .gg-pill,
+  .mk-btn {
+    transition:
+      transform 0.25s var(--mo-ease),
+      box-shadow 0.25s var(--mo-ease),
+      background-color 0.2s,
+      filter 0.2s;
+  }
+  .gg-pill:hover,
+  .mk-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -12px rgb(23 18 14 / 0.45);
+  }
+  .gg-pill:active,
+  .mk-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .gg-nav a,
+  .gg-seo-links a {
+    background:
+      linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
+    transition:
+      background-size 0.3s var(--mo-ease),
+      color 0.2s;
+  }
+  .gg-nav a:hover,
+  .gg-seo-links a:hover {
+    background-size: 100% 1px;
+  }
+
+  .gg-hero-text > * {
+    animation: mo-rise 0.9s var(--mo-ease) both;
+  }
+  .gg-hero-text > :nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  .gg-hero-text > :nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .gg-hero-text > :nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .gg-hero-text > :nth-child(4) {
+    animation-delay: 0.4s;
+  }
+  .gg-hero-text > :nth-child(5) {
+    animation-delay: 0.5s;
+  }
+  .gg-hero-text > :nth-child(6) {
+    animation-delay: 0.6s;
+  }
+
+  .mo-lift,
+  .bt,
+  .gg-built-card,
+  .gg-tiles li,
+  .gg-price > div,
+  .gg-step {
+    transition:
+      transform 0.35s var(--mo-ease),
+      box-shadow 0.35s var(--mo-ease),
+      border-color 0.25s;
+  }
+  .mo-lift:hover,
+  .bt:hover,
+  .gg-built-card:hover,
+  .gg-tiles li:hover,
+  .gg-price > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 40px -26px rgb(23 18 14 / 0.4);
+  }
+
+  /* photos ease in slightly on hover; the frame keeps its size */
+  .gg-story .pic {
+    overflow: hidden;
+  }
+  .gg-shot img,
+  .gg-story .pic img {
+    transition: transform 0.9s var(--mo-ease);
+  }
+  .gg-shot:hover img,
+  .gg-story .pic:hover img {
+    transform: scale(1.03);
+  }
+
+  /* hero photo settles in once on load */
+  .gg-hero-media {
+    animation: mo-settle 1.8s var(--mo-ease) both;
+  }
+  @keyframes mo-settle {
+    from {
+      scale: 1.06;
+    }
+    to {
+      scale: 1;
+    }
+  }
+
+  /* header gains a soft shadow as the page scrolls (no JS; Chromium, Safari 26) */
+  @supports (animation-timeline: scroll()) {
+    .gg-bar {
+      animation: mo-bar linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90px;
+    }
+    @keyframes mo-bar {
+      to {
+        box-shadow: 0 10px 28px -22px rgb(23 18 14 / 0.5);
+      }
+    }
+  }
+
+  /* FAQ answers open smoothly where the browser can animate it */
+  @supports (interpolate-size: allow-keywords) {
+    .gg details,
+    .mk details {
+      interpolate-size: allow-keywords;
+    }
+    .gg details::details-content,
+    .mk details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.35s var(--mo-ease),
+        content-visibility 0.35s allow-discrete;
+    }
+    .gg details[open]::details-content,
+    .mk details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
