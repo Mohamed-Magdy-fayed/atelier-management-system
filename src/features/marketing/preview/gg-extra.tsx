@@ -62,7 +62,6 @@ export function BookingDemo() {
             </p>
           </>
         )}
-        <span className="gg-tag">بيانات تجريبية. جرّب تضغط على أي يوم.</span>
       </div>
     </div>
   );
