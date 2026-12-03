@@ -1,14 +1,14 @@
-﻿# Hero image source
+# Image sources
 
-`hero-atelier.jpg` and `hero-atelier.webp` are the hero still. They are a placeholder generated with ImagineArt (model: ImagineArt 2.0) from a text prompt, then resized to 1920 px wide. They show no real person, atelier or brand, but they are AI-generated, not a photo of a real atelier. Replace them with a real photo when one exists. The on-page label says so.
+`hero-atelier.jpg` and `hero-atelier.webp` are the hero still (1376x768). They were generated in Gemini (Nano Banana 2) from a text prompt plus two real photos of an atelier reception desk used only as a reference for the room, then the wall sign was set to "Gateling Atelier". They show no real person or brand other than ours.
 
-Prompt used:
+Prompt used: see `atelier-campaign/gemini-site-image-prompts-FINAL.md` in the Jarvis project files ("Hero prompt").
 
-> Cinematic photograph inside an elegant bridal dress atelier, warm golden hour light, ivory gowns on racks, crystal chandelier, brick wall, tall window with sheer curtains. Over-the-shoulder view: a female shop manager in a hijab and modest long dress taps a smartphone screen held between her and a young male salesman at a marble counter, both smiling and working together. Shallow depth of field, 35mm lens, soft film grain. No text, no logos, no watermark.
+Check Google's current terms for commercial use of Gemini-generated images, and note that Gemini adds an invisible SynthID watermark.
 
-Check ImagineArt's current terms for commercial use of generated images before this goes on a public page.
+`edit-dress.jpg`, `edit-embroidery.jpg` and `edit-gown.jpg` are crops (no faces) of dress photos from the first client's public storefront. `story-desk.jpg` is a crop of a real photo of that client's reception desk, with the wall sign, the browser address bar and a side monitor cropped or blurred out. Real photos of the first client's shop; confirm they are fine with them being used, and keep names and signs out of them.
 
-The earlier Pexels clip (`hero.mp4`) and its poster were removed; the page no longer uses video.
+`phone-*.jpg`, `reservations.jpg` and `dresses.jpg` are real product screenshots.
 
 ## Motion
 

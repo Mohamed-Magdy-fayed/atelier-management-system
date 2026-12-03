@@ -37,6 +37,27 @@ const MESSAGE = [
 ].join("\n");
 
 /** Real app screens captured at phone width from the local app (demo data). */
+const EDIT_BAND = [
+  {
+    src: "/preview/edit-dress.jpg",
+    w: 960,
+    h: 1200,
+    alt: "فستان سهرة بيج بتطريز لامع وقماش منسدل",
+  },
+  {
+    src: "/preview/edit-embroidery.jpg",
+    w: 1120,
+    h: 746,
+    alt: "تفاصيل قماش مطرّز بالترتر على فستان سهرة كحلي",
+  },
+  {
+    src: "/preview/edit-gown.jpg",
+    w: 960,
+    h: 1200,
+    alt: "فستان سهرة بيج بصدر مطرّز وكم واسع",
+  },
+] as const;
+
 const HERO_SCREENS = [
   "/preview/phone-reservations.jpg",
   "/preview/phone-dresses.jpg",
@@ -180,9 +201,9 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
                 alt=""
                 decoding="async"
                 fetchPriority="high"
-                height={1080}
+                height={768}
                 src="/preview/hero-atelier.jpg"
-                width={1920}
+                width={1376}
               />
             </picture>
             <div className="gg-hero-phone" aria-hidden="true">
@@ -200,10 +221,6 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
             </div>
             <div className="gg-w gg-hero-in">
               <div className="gg-hero-text">
-              <div className="gg-label">
-                صورة مؤقتة مولّدة بالذكاء الاصطناعي. هنستبدلها بصورة حقيقية من
-                أتيليه شغّال.
-              </div>
               <div className="gg-trust">
                 <span>★ أول عميل شغّال فعلاً</span>
                 <span>★ فرعين في قويسنا وشبين الكوم</span>
@@ -275,8 +292,8 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
                   ٧٠٪<sup>+</sup>
                 </div>
                 <p>
-                  وقت إداري أقل، بتقدير آلاء القصري نفسها بعد ما استبدلت الورق
-                  بالنظام.
+                  وقت إداري أقل، بتقدير صاحبة أول أتيليه شغّال بالنظام، بعد ما
+                  استبدلت الورق بالنظام.
                 </p>
               </div>
             </div>
@@ -451,23 +468,23 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
         {/* Idea source: Aesop, SSENSE and Jacquemus (editorial image band, big type on quiet imagery) */}
         <section className="gg-edit">
           <div className="gg-edit-row">
-            <div className="ph">
-              <span>صورة مؤقتة: فستان زفاف</span>
-            </div>
-            <div className="ph">
-              <span>صورة مؤقتة: تفاصيل تطريز</span>
-            </div>
-            <div className="ph">
-              <span>صورة مؤقتة: عروسة في البروفة</span>
-            </div>
+            {EDIT_BAND.map((e) => (
+              // biome-ignore lint/performance/noImgElement: static review asset
+              <img
+                alt={e.alt}
+                decoding="async"
+                height={e.h}
+                key={e.src}
+                loading="lazy"
+                src={e.src}
+                width={e.w}
+              />
+            ))}
           </div>
           <div className="gg-w">
             <p className="gg-serif gg-edit-t">
               الفستان هو النجم. الباقي مسؤوليتنا.
             </p>
-            <span className="gg-tag">
-              صور مؤقتة لحين تصوير حقيقي بإذن الأتيليه
-            </span>
           </div>
         </section>
 
@@ -476,7 +493,7 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
           <div className="gg-w">
             <p className="gg-eyebrow">شغّال فعلاً في أتيليه</p>
             <h2 className="gg-h2 gg-serif">
-              أتيليه آلاء القصري، فرعين: قويسنا وشبين الكوم.
+              أول أتيليه شغّال بالنظام، فرعين: قويسنا وشبين الكوم.
             </h2>
             <div className="gg-story">
               <div className="txt">
@@ -485,17 +502,23 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
                   الإداري قلّ حوالي ٧٠٪.
                 </blockquote>
                 <p style={{ color: "#d3c8bb", marginTop: 16 }}>
-                  آلاء القصري، صاحبة الأتيليه
+                  صاحبة أول أتيليه شغّال بالنظام
                 </p>
                 <p className="gg-note" style={{ marginTop: 8 }}>
-                  الرقم تقدير آلاء نفسها، مش قياس مستقل. نص الاقتباس صياغة
-                  لتقديرها وهنراجعه معاها قبل النشر.
+                  الرقم تقدير صاحبة الأتيليه نفسها، مش قياس مستقل. نص
+                  الاقتباس صياغة لتقديرها.
                 </p>
               </div>
               <div className="pic">
-                <div className="gg-label">
-                  صورة مؤقتة. صورة حقيقية لآلاء أو للأتيليه بإذنها.
-                </div>
+                {/* biome-ignore lint/performance/noImgElement: static review asset */}
+                <img
+                  alt="مكتب استقبال في أتيليه شغّال، والبرنامج مفتوح على اللابتوب"
+                  decoding="async"
+                  height={790}
+                  loading="lazy"
+                  src="/preview/story-desk.jpg"
+                  width={1185}
+                />
               </div>
             </div>
           </div>
