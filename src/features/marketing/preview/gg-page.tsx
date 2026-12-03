@@ -4,7 +4,7 @@ import { env } from "@/env/server";
 import { LeadForm } from "../components/lead-form";
 import { COPY } from "../content";
 import { visibleRows } from "../pseo";
-import { rowPath } from "../pseo/types";
+import { hubPath, type PseoFamily, rowPath } from "../pseo/types";
 import { BookingDemo } from "./gg-extra";
 import "./gg.css";
 
@@ -57,6 +57,12 @@ const EDIT_BAND = [
     alt: "تطريز يدوي بالخرز واللؤلؤ على قماش ساتان بيج",
   },
 ] as const;
+
+/** Footer hubs: a link shows only once its hub has a visible page, so none can 404. */
+const HUBS: { family: PseoFamily; label: string }[] = [
+  { family: "hulul", label: "حلول لمشاكل الأتيليه" },
+  { family: "namazig", label: "نماذج جاهزة" },
+];
 
 const HERO_SCREENS = [
   "/preview/phone-reservations.jpg",
@@ -161,6 +167,7 @@ const STEPS = [
  * `/preview` route, where it adds the "not published" banner.
  */
 export function GlossStylePage({ preview = false }: { preview?: boolean }) {
+  const waHref = `https://wa.me/${env.SALES_WHATSAPP_NUMBER}?text=${encodeURIComponent(c.hero.whatsapp)}`;
   return (
     <div className={`gg ${head.variable} ${body.variable}`} dir="rtl" lang="ar">
       {preview ? (
@@ -234,7 +241,12 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
                 <a className="gg-pill w" href="#start">
                   {c.hero.primary}
                 </a>
-                <a className="gg-pill o" href="#start">
+                <a
+                  className="gg-pill o"
+                  href={waHref}
+                  rel="noopener"
+                  target="_blank"
+                >
                   {c.hero.whatsapp}
                 </a>
               </div>
@@ -607,9 +619,11 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
                 {r.h1.split(":")[0]}
               </a>
             ))}
-            <a href="/ar/hulul">حلول لمشاكل الأتيليه</a>
-            <a href="/ar/namazig">نماذج جاهزة</a>
-            <a href="/en/software/dress-rental-software">English</a>
+            {HUBS.filter((h) => visibleRows(h.family).length > 0).map((h) => (
+              <a href={hubPath(h.family)} key={h.family}>
+                {h.label}
+              </a>
+            ))}
           </nav>
         </div>
       </footer>
