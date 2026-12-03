@@ -1,7 +1,7 @@
 import type { Metadata, MetadataRoute } from "next";
 
 import { env } from "@/env/server";
-import { PRICE_EGP } from "../content";
+import { COPY, PRICE_EGP } from "../content";
 import { publishedRows } from "./index";
 import {
   FAMILY_META,
@@ -271,5 +271,29 @@ export function contentSitemap(): MetadataRoute.Sitemap {
         ? { languages: languagesFor(rowPath(r)) }
         : undefined,
     })),
+  ];
+}
+
+/** Structured data for the two home pages: the product, its prices, and the visible FAQ. */
+export function homeJsonLd(locale: "ar" | "en"): object[] {
+  const c = COPY[locale];
+  const en = locale === "en";
+  const url = abs(en ? "/en" : "/");
+  return [
+    {
+      "@context": "https://schema.org",
+      ...softwareApp(en),
+      url,
+      description: c.meta.description,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: c.faq.items.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
   ];
 }
