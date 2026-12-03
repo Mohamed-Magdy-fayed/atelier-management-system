@@ -6,7 +6,6 @@ import { rowPath } from "../pseo/types";
 import { DressCalendar } from "./dress-calendar";
 import { LeadForm } from "./lead-form";
 
-const CASE_STUDY_URL = "https://gateling.com/work/atelier-alaa-el-kasry";
 
 export function Landing({
   locale,
@@ -192,14 +191,6 @@ export function Landing({
                 {c.proof.title}
               </h2>
               <p className="mt-3 max-w-2xl opacity-90">{c.proof.detail}</p>
-              <a
-                className="mt-5 inline-block underline underline-offset-4"
-                href={CASE_STUDY_URL}
-                rel="noopener"
-                target="_blank"
-              >
-                {c.proof.link}
-              </a>
             </div>
           </div>
         </section>
@@ -303,7 +294,7 @@ export function Landing({
                   {r.h1.split(":")[0]}
                 </Link>
               ))}
-              {locale === "ar" ? (
+              {locale === "ar" && visibleRows("hulul").length > 0 ? (
                 <Link
                   className="underline-offset-4 hover:underline"
                   href="/ar/hulul"
