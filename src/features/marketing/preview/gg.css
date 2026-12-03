@@ -239,21 +239,6 @@
   color: #d9cfc3;
   margin-top: 12px;
 }
-.gg-label {
-  position: absolute;
-  z-index: 3;
-  top: 16px;
-  inset-inline-start: 16px;
-  background: #fff3ea;
-  color: #9a3a00;
-  border: 2px dashed var(--o);
-  padding: 8px 12px;
-  border-radius: 10px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  max-width: 22rem;
-  line-height: 1.5;
-}
 @media (max-width: 640px) {
   .gg-hero-in {
     padding-top: 28px;
@@ -360,16 +345,6 @@
   display: block;
   width: 100%;
   height: auto;
-}
-.gg-tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  background: #fff3ea;
-  color: #9a3a00;
-  border: 1px dashed var(--o);
-  padding: 1px 8px;
-  border-radius: 6px;
-  margin-top: 8px;
 }
 .gg-phone {
   background: #0f0b09;
@@ -589,12 +564,6 @@
   width: 100%;
   max-width: 1140px;
   margin-inline: auto;
-}
-.gg-hero .gg-label {
-  z-index: 3;
-  position: static;
-  display: inline-block;
-  margin-bottom: 14px;
 }
 /* statement with inline chips (Cal.com) */
 .gg-statement .gg-big {
@@ -908,13 +877,6 @@
     opacity: 0;
   }
 }
-.gg-hero-phone .gg-tag {
-  display: block;
-  margin-top: 8px;
-  font-size: 0.65rem;
-  line-height: 1.4;
-  text-align: center;
-}
 /* narrow screens: the copy covers the whole photo, so darken it evenly */
 @media (max-width: 1179px) {
   .gg-hero::after {
@@ -1013,13 +975,12 @@
   .gg-hero p{font-size:1rem;margin-top:10px}
   .gg-row{margin-top:16px}
   .gg-trust{display:none}
-  .gg-hero .gg-label{margin-bottom:8px;padding:5px 10px;font-size:.75rem}
 }
 @media (min-width:1180px) and (max-height:780px){
   .gg-checks{display:none}
 }
 @media (min-width:1180px) and (max-height:640px){
-  .gg-hero .gg-label,.gg-hero p{display:none}
+  .gg-hero p{display:none}
 }
 
 .gg-seo-links {

@@ -42,19 +42,19 @@ const EDIT_BAND = [
     src: "/preview/edit-dress.jpg",
     w: 960,
     h: 1200,
-    alt: "فستان سهرة بيج بتطريز لامع وقماش منسدل",
+    alt: "قماش ساتان أخضر منسدل بلمعة هادية",
   },
   {
     src: "/preview/edit-embroidery.jpg",
     w: 1120,
     h: 746,
-    alt: "تفاصيل قماش مطرّز بالترتر على فستان سهرة كحلي",
+    alt: "ذيل فستان ساتان أحمر على الأرض",
   },
   {
     src: "/preview/edit-gown.jpg",
     w: 960,
     h: 1200,
-    alt: "فستان سهرة بيج بصدر مطرّز وكم واسع",
+    alt: "طيّات شيفون بيج على تنورة فستان سهرة",
   },
 ] as const;
 
@@ -215,9 +215,6 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
                   ))}
                 </div>
               </div>
-              <span className="gg-tag">
-                شاشات حقيقية من البرنامج على الموبايل، بيانات تجريبية
-              </span>
             </div>
             <div className="gg-w gg-hero-in">
               <div className="gg-hero-text">
@@ -368,9 +365,6 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
                 </p>
               </div>
             </div>
-            <span className="gg-tag" style={{ marginTop: 14 }}>
-              أرقام توضيحية
-            </span>
           </div>
         </section>
 
@@ -413,7 +407,6 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
                       </div>
                     </div>
                   )}
-                  <span className="gg-tag">بيانات تجريبية</span>
                 </div>
               </div>
             </div>
