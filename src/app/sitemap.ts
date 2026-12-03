@@ -1,12 +1,10 @@
 import type { MetadataRoute } from "next";
 
 import { env } from "@/env/server";
-import { publishedRows } from "@/features/marketing/pseo";
-import { rowPath } from "@/features/marketing/pseo/types";
+import { contentSitemap } from "@/features/marketing/pseo/seo";
 
 /**
- * Core pages only. Programmatic pages get their own `sitemap-pseo.xml` when
- * they exist; they are not listed here until a human has published them.
+ * The two home pages plus every published content page (drafts never appear).
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = env.BASE_URL.replace(/\/$/, "");
@@ -24,10 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: { ar: `${base}/`, en: `${base}/en` },
       },
     },
-    // Only rows a human has published. Drafts never appear here.
-    ...publishedRows().map((r) => ({
-      url: `${base}${rowPath(r)}`,
-      lastModified: r.updatedAt,
-    })),
+    // Published guides, templates and product pages, plus the hubs that list them.
+    ...contentSitemap(),
   ];
 }

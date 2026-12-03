@@ -1,7 +1,10 @@
 import Link from "next/link";
 
 import { env } from "@/env/server";
+import { CopyBlock } from "../shell/copy-block";
+import { GgShell, shortLabel } from "../shell/gg-shell";
 import { ALL_ROWS, visibleRows } from "./index";
+import { hubJsonLd, rowJsonLd } from "./seo";
 import {
   FAMILY_META,
   hubPath,
@@ -11,336 +14,386 @@ import {
   rowPath,
 } from "./types";
 
-const siteUrl = () => env.BASE_URL.replace(/\/$/, "");
+const PRODUCT_PATH = "/ar/barnamag/atelier";
 
-function ctaHref(slug: string, en: boolean) {
-  return `${en ? "/en" : "/"}?src=pseo&page=${encodeURIComponent(slug)}#start`;
-}
-
-function waHref(slug: string) {
-  if (!env.SALES_WHATSAPP_NUMBER) return undefined;
-  const text = `مرحباً، عايز أعرف أكتر عن البرنامج (من صفحة: ${slug})`;
+function waHref(slug: string, en: boolean) {
+  const text = en
+    ? `Hi, I'd like to know more about Gateling Atelier (from page: ${slug})`
+    : `مرحباً، عايز أعرف أكتر عن البرنامج (من صفحة: ${slug})`;
   return `https://wa.me/${env.SALES_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
-function Shell({
-  children,
-  jsonLd,
-  en = false,
+const ctaHref = (slug: string, en: boolean) =>
+  `${en ? "/en" : "/"}?src=pseo&page=${encodeURIComponent(slug)}#start`;
+
+const fmtDate = (iso: string, en: boolean) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString(en ? "en-GB" : "ar-EG", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+function Aside({
+  slug,
+  en,
+  hasProduct,
 }: {
-  children: React.ReactNode;
-  jsonLd: object[];
-  en?: boolean;
+  slug: string;
+  en: boolean;
+  hasProduct: boolean;
 }) {
   return (
-    <div
-      className="mk min-h-dvh"
-      dir={en ? "ltr" : "rtl"}
-      lang={en ? "en" : "ar"}
-    >
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: static, server-built JSON-LD
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      <header className="mx-auto flex max-w-3xl items-center justify-between px-5 py-5">
-        <Link
-          className="mk-display text-xl font-bold text-[var(--mk-ink)]"
-          href={en ? "/en" : "/"}
-        >
-          Gateling Atelier
+    <aside className="pg-aside" data-reveal>
+      {en ? (
+        <>
+          <h2 className="gg-serif">Try it on your own dresses</h2>
+          <p>
+            500 EGP per branch per month (about $10), with a free plan for one
+            branch. We set up the atelier and train your staff.
+          </p>
+        </>
+      ) : (
+        <>
+          <h2 className="gg-serif">جرّب البرنامج على فساتينك</h2>
+          <p>
+            ٥٠٠ جنيه للفرع في الشهر (حوالي ١٠ دولار)، ونسخة مجانية لفرع واحد.
+            بنجهّز الأتيليه ونعلّم الموظفين.
+          </p>
+        </>
+      )}
+      <a className="gg-pill o" href={ctaHref(slug, en)}>
+        {en ? "Request a free trial" : "اطلب تجربة مجانية"}
+      </a>
+      <a
+        className="gg-pill w"
+        href={waHref(slug, en)}
+        rel="noopener"
+        target="_blank"
+      >
+        {en ? "Ask on WhatsApp" : "اسأل على واتساب"}
+      </a>
+      {hasProduct ? (
+        <Link className="pg-more" href={PRODUCT_PATH}>
+          برنامج اتيليه لتأجير الفساتين: اعرف أكتر
         </Link>
-        <Link
-          className="text-sm underline-offset-4 hover:underline"
-          href={en ? "/en" : "/"}
-        >
-          {en ? "About the software" : "عن البرنامج"}
-        </Link>
-      </header>
-      {children}
-      <footer className="mk-rule mt-16">
-        <div className="mx-auto max-w-3xl px-5 py-8 text-sm">
-          {en
-            ? "Gateling Atelier by Gateling Solutions"
-            : "Gateling Atelier من Gateling Solutions"}
-        </div>
-      </footer>
-    </div>
+      ) : null}
+    </aside>
   );
 }
 
-function Cta({ slug, en = false }: { slug: string; en?: boolean }) {
-  const wa = waHref(slug);
-  if (en) {
-    return (
-      <aside className="mk-card my-12 rounded-3xl p-7">
-        <p className="mk-display text-2xl font-bold">Try it on your own dresses</p>
-        <p className="mk-muted mt-2">
-          500 EGP per branch per month (about $10), with a free plan for one
-          branch. We set up the atelier and train your staff.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Link className="mk-btn" href={ctaHref(slug, true)}>
-            Request a free trial
-          </Link>
-        </div>
-      </aside>
-    );
-  }
+function Arrow({ en }: { en: boolean }) {
   return (
-    <aside className="mk-card my-12 rounded-3xl p-7">
-      <p className="mk-display text-2xl font-bold">جرّب البرنامج على فساتينك</p>
-      <p className="mk-muted mt-2">
-        ٥٠٠ جنيه للفرع في الشهر (حوالي ١٠ دولار)، ونسخة مجانية لفرع واحد. بنجهّز
-        الأتيليه ونعلّم الموظفين.
-      </p>
-      <div className="mt-5 flex flex-wrap gap-3">
-        <Link className="mk-btn" href={ctaHref(slug, false)}>
-          اطلب تجربة مجانية
-        </Link>
-        {wa ? (
-          <a
-            className="mk-btn mk-btn-ghost"
-            href={wa}
-            rel="noopener"
-            target="_blank"
-          >
-            اسأل على واتساب
-          </a>
-        ) : null}
-      </div>
-    </aside>
+    <span aria-hidden="true" className="gg-arrow">
+      {en ? "→" : "←"}
+    </span>
+  );
+}
+
+function Cards({
+  rows,
+  en,
+  three = false,
+}: {
+  rows: PseoRow[];
+  en: boolean;
+  three?: boolean;
+}) {
+  return (
+    <ul className={`pg-cards${three ? " three" : ""}`} data-reveal-group>
+      {rows.map((r) => (
+        <li key={`${r.family}/${r.slug}`}>
+          <Link className="pg-card" href={rowPath(r)}>
+            <b>{shortLabel(r.h1)}</b>
+            <span>{r.description}</span>
+            <i>
+              {en ? "Read" : "اقرأ"} <Arrow en={en} />
+            </i>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export function PseoPage({ row }: { row: PseoRow }) {
   const meta = FAMILY_META[row.family];
   const en = isEnglishFamily(row.family);
-  const base = siteUrl();
-  const url = `${base}${rowPath(row)}`;
   const related = row.related
     .map((r) => visibleRows(r.family).find((x) => x.slug === r.slug))
     .filter((x): x is PseoRow => Boolean(x))
     .slice(0, 6);
-  const steps = row.sections.flatMap((s) => s.steps ?? []);
-
-  const jsonLd: object[] = [
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Gateling Atelier",
-          item: `${base}/start`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: meta.crumb,
-          item: `${base}${hubPath(row.family)}`,
-        },
-        { "@type": "ListItem", position: 3, name: row.h1, item: url },
-      ],
-    },
-  ];
-  if (row.faq.length > 0) {
-    jsonLd.push({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: row.faq.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    });
-  }
-  if (row.family === "hulul" && steps.length > 0) {
-    jsonLd.push({
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      name: row.h1,
-      step: steps.map((s) => ({
-        "@type": "HowToStep",
-        name: s.title,
-        text: s.body,
-      })),
-    });
-  }
+  const hasProduct =
+    rowPath(row) !== PRODUCT_PATH &&
+    visibleRows("barnamag").some((r) => rowPath(r) === PRODUCT_PATH);
+  const cmpCols = row.comparisonCols;
 
   return (
-    <Shell en={en} jsonLd={jsonLd}>
-      <main className="mx-auto max-w-3xl px-5 pt-6">
-        <nav aria-label="breadcrumb" className="mk-muted mb-6 text-sm">
-          <Link href={en ? "/en" : "/"}>{en ? "Home" : "الرئيسية"}</Link>{" "}
-          {en ? "›" : "‹"}{" "}
-          <Link href={hubPath(row.family)}>{meta.crumb}</Link>
-        </nav>
+    <GgShell jsonLd={rowJsonLd(row)} locale={en ? "en" : "ar"}>
+      <main>
         {!row.published ? (
-          <p className="mb-6 rounded-xl border border-[#b3261e] px-4 py-2 text-sm text-[#b3261e]">
-            {en
-              ? "Draft for review. Unpublished and not indexed."
-              : "مسودة للمراجعة. غير منشورة وغير مفهرسة."}
+          <p className="gg-bannerlabel">
+            <b>{en ? "Draft for review." : "مسودة للمراجعة."}</b>{" "}
+            {en ? "Unpublished and not indexed." : "غير منشورة وغير مفهرسة."}
           </p>
         ) : null}
-        <h1 className="mk-display text-balance text-4xl font-bold leading-[1.25] text-[var(--mk-ink)] md:text-5xl">
-          {row.h1}
-        </h1>
-        <p className="mt-5 text-lg">{row.intro}</p>
-
-        {row.dataPoints?.length ? (
-          <dl className="mk-card mt-8 grid gap-4 rounded-2xl p-6">
-            {row.dataPoints.map((d) => (
-              <div key={d.label}>
-                <dt className="mk-muted text-sm">{d.label}</dt>
-                <dd className="mk-display text-4xl font-bold text-[var(--mk-ink)]">
-                  {d.value}
-                </dd>
-                <p className="mk-muted text-xs">المصدر: {d.source}</p>
-              </div>
-            ))}
-          </dl>
-        ) : null}
-
-        {row.sections.map((s) => (
-          <section className="mt-10" key={s.h2}>
-            <h2 className="mk-display text-2xl font-bold">{s.h2}</h2>
-            {s.paragraphs?.map((t) => (
-              <p className="mt-3" key={t}>
-                {t}
-              </p>
-            ))}
-            {s.steps ? (
-              <ol className="mt-4 grid gap-5">
-                {s.steps.map((st, i) => (
-                  <li className="mk-rule pt-4" key={st.title}>
-                    <h3 className="font-bold">
-                      <span className="mk-display ms-2 text-[var(--mk-gold)]">
-                        {(i + 1).toLocaleString(en ? "en" : "ar-EG")}.
-                      </span>
-                      {st.title}
-                    </h3>
-                    <p className="mk-muted mt-1">{st.body}</p>
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-          </section>
-        ))}
-
-        {row.template ? (
-          <section className="mt-10">
-            <h2 className="mk-display text-2xl font-bold">
-              {row.template.heading}
-            </h2>
-            <div className="mk-card mt-4 select-all whitespace-pre-wrap rounded-2xl p-6 leading-loose">
-              {row.template.lines.join("\n")}
-            </div>
-            <p className="mk-muted mt-3 text-sm">{row.template.note}</p>
-          </section>
-        ) : null}
-
-        {row.comparison?.length ? (
-          <section className="mt-10">
-            <h2 className="mk-display text-2xl font-bold">
-              {row.comparisonCols?.heading ?? "بالإيد ولا بالبرنامج"}
-            </h2>
-            <ul className="mt-4 grid gap-3">
-              {row.comparison.map((c) => (
-                <li className="mk-card rounded-2xl p-5" key={c.aspect}>
-                  <p className="font-bold">{c.aspect}</p>
-                  <p className="mk-muted mt-2">
-                    <span className="font-bold">
-                      {row.comparisonCols?.left ?? "بالإيد"}:{" "}
-                    </span>
-                    {c.manual}
-                  </p>
-                  <p className="mt-1">
-                    <span className="font-bold text-[var(--mk-ink)]">
-                      {row.comparisonCols?.right ?? "بالبرنامج"}:{" "}
-                    </span>
-                    {c.system}
-                  </p>
+        <section className="gg-sec pg-head">
+          <div className="gg-w">
+            <ol
+              aria-label="breadcrumb"
+              className="pg-crumbs mo-in"
+              style={{ "--d": 0 } as React.CSSProperties}
+            >
+              <li>
+                <Link href={en ? "/en" : "/"}>{en ? "Home" : "الرئيسية"}</Link>
+              </li>
+              {en ? null : (
+                <li>
+                  <Link href={hubPath(row.family)}>{meta.crumb}</Link>
                 </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
+              )}
+              <li aria-current="page">{shortLabel(row.h1)}</li>
+            </ol>
+            <h1
+              className="gg-serif pg-h1 mo-in"
+              style={{ "--d": 1 } as React.CSSProperties}
+            >
+              {row.h1}
+            </h1>
+            <p
+              className="pg-intro mo-in"
+              style={{ "--d": 2 } as React.CSSProperties}
+            >
+              {row.intro}
+            </p>
+            <div
+              className="gg-row mo-in"
+              style={{ "--d": 3 } as React.CSSProperties}
+            >
+              <a className="gg-pill fill" href={ctaHref(row.slug, en)}>
+                {en ? "Request a free trial" : "اطلب تجربة مجانية"}
+              </a>
+              <a
+                className="gg-pill o"
+                href={waHref(row.slug, en)}
+                rel="noopener"
+                target="_blank"
+              >
+                {en ? "Ask on WhatsApp" : "اسأل على واتساب"}
+              </a>
+            </div>
+            <p
+              className="pg-meta mo-in"
+              style={{ "--d": 4 } as React.CSSProperties}
+            >
+              {en ? "Last updated" : "آخر تحديث"}:{" "}
+              <time dateTime={row.updatedAt}>{fmtDate(row.updatedAt, en)}</time>
+            </p>
+          </div>
+        </section>
 
-        <Cta en={en} slug={row.slug} />
+        <div className="gg-w pg-layout">
+          <article className="pg-article">
+            {row.dataPoints?.length ? (
+              <dl className="pg-data">
+                {row.dataPoints.map((d) => (
+                  <div key={d.label}>
+                    <dt>{d.label}</dt>
+                    <dd className="gg-serif">{d.value}</dd>
+                    <small>المصدر: {d.source}</small>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+
+            {row.sections.map((s) => (
+              <section key={s.h2}>
+                <h2 className="gg-serif" data-reveal>
+                  {s.h2}
+                </h2>
+                {s.paragraphs?.map((t) => (
+                  <p data-reveal key={t}>
+                    {t}
+                  </p>
+                ))}
+                {s.steps ? (
+                  <ol className="pg-steps" data-reveal-group>
+                    {s.steps.map((st, i) => (
+                      <li key={st.title}>
+                        <span aria-hidden="true" className="pg-step-n gg-serif">
+                          {(i + 1).toLocaleString(en ? "en" : "ar-EG")}
+                        </span>
+                        <h3>{st.title}</h3>
+                        <p>{st.body}</p>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+              </section>
+            ))}
+
+            {row.template ? (
+              <section>
+                <h2 className="gg-serif" data-reveal>
+                  {row.template.heading}
+                </h2>
+                <div data-reveal>
+                  <CopyBlock
+                    copyLabel="انسخ النص"
+                    doneLabel="تم النسخ ✓"
+                    text={row.template.lines.join("\n")}
+                  />
+                </div>
+                <p className="pg-note" style={{ marginTop: 14 }}>
+                  {row.template.note}
+                </p>
+              </section>
+            ) : null}
+
+            {row.comparison?.length ? (
+              <section>
+                <h2 className="gg-serif" data-reveal>
+                  {cmpCols?.heading ?? "بالإيد ولا بالبرنامج"}
+                </h2>
+                <div data-reveal>
+                  <table className="pg-cmp">
+                    <thead>
+                      <tr>
+                        <th scope="col">{en ? "Topic" : "الموضوع"}</th>
+                        <th scope="col">{cmpCols?.left ?? "بالإيد"}</th>
+                        <th scope="col">{cmpCols?.right ?? "بالبرنامج"}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {row.comparison.map((c) => (
+                        <tr key={c.aspect}>
+                          <th scope="row">{c.aspect}</th>
+                          <td data-label={cmpCols?.left ?? "بالإيد"}>
+                            {c.manual}
+                          </td>
+                          <td data-label={cmpCols?.right ?? "بالبرنامج"}>
+                            {c.system}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            ) : null}
+          </article>
+          <Aside en={en} hasProduct={hasProduct} slug={row.slug} />
+        </div>
 
         {row.faq.length ? (
-          <section>
-            <h2 className="mk-display mb-4 text-2xl font-bold">{en ? "FAQ" : "أسئلة بتتسأل"}</h2>
-            {row.faq.map((f) => (
-              <details className="mk-rule py-4" key={f.q}>
-                <summary className="cursor-pointer list-none font-bold marker:hidden">
-                  {f.q}
-                </summary>
-                <p className="mk-muted mt-2">{f.a}</p>
-              </details>
-            ))}
+          <section className="pg-faq">
+            <div className="gg-w">
+              <h2 className="gg-serif" data-reveal>
+                {en ? "FAQ" : "أسئلة بتتسأل"}
+              </h2>
+              <div data-reveal>
+                {row.faq.map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
           </section>
         ) : null}
 
         {related.length ? (
-          <section className="mt-12">
-            <h2 className="mk-display mb-4 text-xl font-bold">{en ? "Read more" : "اقرأ كمان"}</h2>
-            <ul className="grid gap-2">
-              {related.map((r) => (
-                <li key={`${r.family}/${r.slug}`}>
-                  <Link
-                    className="underline underline-offset-4"
-                    href={rowPath(r)}
-                  >
-                    {r.h1}
+          <section
+            className="pg-related"
+            style={{ paddingTop: row.faq.length ? 0 : 56 }}
+          >
+            <div className="gg-w">
+              <h2 className="gg-serif" data-reveal>
+                {en ? "Read more" : "اقرأ كمان"}
+              </h2>
+              <Cards en={en} rows={related} />
+              {en ? null : (
+                <p style={{ marginTop: 18 }}>
+                  <Link className="gg-link" href={hubPath(row.family)}>
+                    كل {meta.crumb} <Arrow en={en} />
                   </Link>
-                </li>
-              ))}
-              <li>
-                <Link
-                  className="underline underline-offset-4"
-                  href={hubPath(row.family)}
-                >
-                  كل {meta.crumb}
-                </Link>
-              </li>
-            </ul>
+                </p>
+              )}
+            </div>
           </section>
         ) : null}
       </main>
-    </Shell>
+    </GgShell>
   );
 }
 
 export function PseoHub({ family }: { family: PseoFamily }) {
   const meta = FAMILY_META[family];
   const rows = visibleRows(family);
+  const hasProduct = visibleRows("barnamag").some(
+    (r) => rowPath(r) === PRODUCT_PATH,
+  );
   return (
-    <Shell jsonLd={[]}>
-      <main className="mx-auto max-w-3xl px-5 pt-6">
-        <h1 className="mk-display text-4xl font-bold text-[var(--mk-ink)]">
-          {meta.hubTitle}
-        </h1>
-        <p className="mk-muted mt-3">{meta.hubLead}</p>
-        <ul className="mt-8 grid gap-3">
-          {rows.map((r) => (
-            <li className="mk-rule pt-3" key={r.slug}>
-              <Link
-                className="font-bold underline-offset-4 hover:underline"
-                href={rowPath(r)}
+    <GgShell jsonLd={hubJsonLd(family, rows)}>
+      <main>
+        <section className="gg-sec pg-head">
+          <div className="gg-w">
+            <ol
+              aria-label="breadcrumb"
+              className="pg-crumbs mo-in"
+              style={{ "--d": 0 } as React.CSSProperties}
+            >
+              <li>
+                <Link href="/">الرئيسية</Link>
+              </li>
+              <li aria-current="page">{meta.crumb}</li>
+            </ol>
+            <h1
+              className="gg-serif pg-h1 pg-hub-h1 mo-in"
+              style={{ "--d": 1 } as React.CSSProperties}
+            >
+              {meta.hubTitle}
+            </h1>
+            <p
+              className="pg-intro mo-in"
+              style={{ "--d": 2 } as React.CSSProperties}
+            >
+              {meta.hubLead}
+            </p>
+          </div>
+        </section>
+        <div className="gg-w pg-hub">
+          <Cards en={false} rows={rows} three />
+        </div>
+        <aside className="gg-w">
+          <div className="pg-hub-cta" data-reveal>
+            <h2 className="gg-serif">جرّب البرنامج على فساتينك</h2>
+            <p>
+              ٥٠٠ جنيه للفرع في الشهر (حوالي ١٠ دولار)، ونسخة مجانية لفرع واحد.
+            </p>
+            <div className="gg-row">
+              <a className="gg-pill o" href={ctaHref(`hub-${family}`, false)}>
+                اطلب تجربة مجانية
+              </a>
+              <a
+                className="gg-pill w"
+                href={waHref(`hub-${family}`, false)}
+                rel="noopener"
+                target="_blank"
               >
-                {r.h1}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <Cta slug={`hub-${family}`} />
+                اسأل على واتساب
+              </a>
+              {hasProduct ? (
+                <Link className="gg-pill w" href={PRODUCT_PATH}>
+                  برنامج اتيليه: اعرف أكتر
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        </aside>
       </main>
-    </Shell>
+    </GgShell>
   );
 }
 

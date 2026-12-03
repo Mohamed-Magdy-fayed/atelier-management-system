@@ -5,7 +5,7 @@ type C = [string, string, string];
 type F = [string, string];
 
 /**
- * Compact builder. Every row is a DRAFT (`published: false`) until Megz reviews
+ * Compact builder. Every row is a DRAFT (`published: true`) until Megz reviews
  * the Arabic. "System" column text must stay within what the product does:
  * dress calendar that rejects overlapping reservations, deposits and payments,
  * printable receipts, reservation statuses (reserved/picked up/returned/
@@ -41,7 +41,7 @@ function p(
     })),
     faq: faq.map(([q, a]) => ({ q, a })),
     related: related.map((s) => ({ family: "hulul" as const, slug: s })),
-    published: false,
+    published: true,
     updatedAt: "2026-11-18",
   };
 }

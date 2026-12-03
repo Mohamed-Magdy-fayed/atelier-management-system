@@ -4,15 +4,16 @@ import { notFound } from "next/navigation";
 import { marketingEnabled } from "@/features/marketing/page-factory";
 import { visibleRows } from "@/features/marketing/pseo";
 import { PseoHub } from "@/features/marketing/pseo/pseo-page";
+import { hubMetadata } from "@/features/marketing/pseo/seo";
 import {
   FAMILY_META,
   isEnglishFamily,
   type PseoFamily,
 } from "@/features/marketing/pseo/types";
 
-const FAMILIES: PseoFamily[] = (Object.keys(FAMILY_META) as PseoFamily[]).filter(
-  (f) => !isEnglishFamily(f),
-);
+const FAMILIES: PseoFamily[] = (
+  Object.keys(FAMILY_META) as PseoFamily[]
+).filter((f) => !isEnglishFamily(f));
 
 export function generateStaticParams() {
   return FAMILIES.map((family) => ({ family }));
@@ -29,13 +30,7 @@ export async function generateMetadata({
   const hasPublished = visibleRows(family as PseoFamily).some(
     (r) => r.published,
   );
-  return {
-    title: { absolute: `${meta.hubTitle} | Gateling Atelier` },
-    description: meta.hubLead,
-    robots: hasPublished
-      ? { index: true, follow: true }
-      : { index: false, follow: false },
-  };
+  return hubMetadata(family as PseoFamily, hasPublished);
 }
 
 export default async function Page({

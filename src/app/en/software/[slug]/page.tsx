@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { env } from "@/env/server";
 import { marketingEnabled } from "@/features/marketing/page-factory";
 import { getRow, visibleRows } from "@/features/marketing/pseo";
 import { PseoPage } from "@/features/marketing/pseo/pseo-page";
-import { rowPath } from "@/features/marketing/pseo/types";
+import { rowMetadata } from "@/features/marketing/pseo/seo";
 
 export function generateStaticParams() {
   const params = visibleRows("software").map((r) => ({ slug: r.slug }));
@@ -21,21 +20,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const row = getRow("software", slug);
   if (!row || !marketingEnabled()) return {};
-  const base = env.BASE_URL.replace(/\/$/, "");
-  return {
-    title: { absolute: row.title },
-    description: row.description,
-    alternates: { canonical: `${base}${rowPath(row)}` },
-    openGraph: {
-      title: row.title,
-      description: row.description,
-      locale: "en_US",
-      type: "article",
-    },
-    robots: row.published
-      ? { index: true, follow: true }
-      : { index: false, follow: false },
-  };
+  return rowMetadata(row);
 }
 
 export default async function Page({
