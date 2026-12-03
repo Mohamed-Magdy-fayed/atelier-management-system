@@ -4,7 +4,7 @@
  * Rules for editing this file:
  * - Arabic is written first, in Egyptian-leaning plain language an atelier owner
  *   speaks. The English mirrors the meaning, not the words.
- * - Only real numbers. The 70% figure is Aalaa El Kasry's own claim and is shown
+ * - Only real numbers. The 70% figure is the first client's own claim and is shown
  *   with its source. No invented reviews, counts or urgency.
  * - Prices are the planned list price. Keep PRICE_EGP in sync with the pricing
  *   section and the SoftwareApplication JSON-LD.
@@ -165,7 +165,7 @@ export const COPY: Record<MarketingLocale, MarketingCopy> = {
       stat: "حوالي ٧٠٪",
       statLabel: "وقت إداري أقل",
       detail:
-        "الرقم تقدير آلاء القصري نفسها بعد ما استبدلت الورق والمتابعة بالتليفون بالنظام. فرعين: قويسنا وشبين الكوم.",
+        "الرقم تقدير صاحبة أول أتيليه شغّال بالنظام نفسها بعد ما استبدلت الورق والمتابعة بالتليفون بالنظام. فرعين: قويسنا وشبين الكوم.",
       link: "اقرأي دراسة الحالة",
     },
     pricing: {
@@ -314,7 +314,7 @@ export const COPY: Record<MarketingLocale, MarketingCopy> = {
       stat: "about 70%",
       statLabel: "less admin time",
       detail:
-        "The figure is Aalaa El Kasry's own estimate after replacing paper and phone tracking with the system. Two branches: Quesna and Shibin El Kom.",
+        "The figure is the owner's own estimate, from our first live atelier, after replacing paper and phone tracking with the system. Two branches: Quesna and Shibin El Kom.",
       link: "Read the case study",
     },
     pricing: {
