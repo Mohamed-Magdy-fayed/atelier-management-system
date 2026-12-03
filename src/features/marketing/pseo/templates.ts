@@ -23,7 +23,7 @@ function t(
     template: { heading, lines, note: NOTE },
     faq: [],
     related: related.map(([family, s]) => ({ family, slug: s })),
-    published: false,
+    published: true,
     updatedAt: "2026-11-18",
   };
 }

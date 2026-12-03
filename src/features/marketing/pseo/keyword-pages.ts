@@ -102,7 +102,7 @@ export const KEYWORD_PAGES: PseoRow[] = [
       { family: "hulul", slug: "prevent-double-booking" },
       { family: "hulul", slug: "move-notebook-to-software" },
     ],
-    published: false,
+    published: true,
     updatedAt: UPDATED,
   },
   {
@@ -175,14 +175,15 @@ export const KEYWORD_PAGES: PseoRow[] = [
       { family: "hulul", slug: "late-dress-return" },
       { family: "hulul", slug: "track-deposits" },
     ],
-    published: false,
+    published: true,
     updatedAt: UPDATED,
   },
   {
     family: "barnamag",
     slug: "wedding-dress-booking-program",
     h1: "برنامج حجز فساتين زفاف: من أول العربون لحد الرجوع",
-    title: "برنامج حجز فساتين زفاف: عربون وحجوزات من غير تعارض | Gateling Atelier",
+    title:
+      "برنامج حجز فساتين زفاف: عربون وحجوزات من غير تعارض | Gateling Atelier",
     description:
       "برنامج حجز فساتين زفاف للاتيليهات: سجّل الحجز والعربون، امنع الحجز المزدوج، وتابع ميعاد الاستلام والرجوع.",
     intro:
@@ -232,14 +233,15 @@ export const KEYWORD_PAGES: PseoRow[] = [
       { family: "hulul", slug: "prevent-double-booking" },
       { family: "namazig", slug: "deposit-receipt" },
     ],
-    published: false,
+    published: true,
     updatedAt: UPDATED,
   },
   {
     family: "barnamag",
     slug: "atelier-accounting-program",
     h1: "برنامج حسابات اتيليه: المدفوع والباقي لكل حجز",
-    title: "برنامج حسابات اتيليه فساتين: عربون ودفعات وإيصالات | Gateling Atelier",
+    title:
+      "برنامج حسابات اتيليه فساتين: عربون ودفعات وإيصالات | Gateling Atelier",
     description:
       "تابع عربون ودفعات وباقي كل حجز فستان، مع إيصالات جاهزة. للاتيليهات اللي بتحاسب على الورق.",
     intro:
@@ -268,7 +270,7 @@ export const KEYWORD_PAGES: PseoRow[] = [
       { family: "hulul", slug: "monthly-profit" },
       { family: "namazig", slug: "deposit-receipt" },
     ],
-    published: false,
+    published: true,
     updatedAt: UPDATED,
   },
   {
@@ -314,7 +316,11 @@ export const KEYWORD_PAGES: PseoRow[] = [
         system: "٥٠٠ جنيه للفرع في الشهر، ونسخة مجانية لفرع واحد.",
       },
     ],
-    comparisonCols: { heading: "المقارنة", left: "DEXEF", right: "Gateling Atelier" },
+    comparisonCols: {
+      heading: "المقارنة",
+      left: "DEXEF",
+      right: "Gateling Atelier",
+    },
     faq: [
       {
         q: "هل Gateling Atelier أحسن من DEXEF؟",
@@ -380,7 +386,11 @@ export const KEYWORD_PAGES: PseoRow[] = [
         system: "Paid and remaining shown on the booking.",
       },
     ],
-    comparisonCols: { heading: "By hand vs software", left: "By hand", right: "With the software" },
+    comparisonCols: {
+      heading: "By hand vs software",
+      left: "By hand",
+      right: "With the software",
+    },
     faq: [
       {
         q: "Is there dress rental software in Arabic?",
@@ -396,7 +406,7 @@ export const KEYWORD_PAGES: PseoRow[] = [
       },
     ],
     related: [],
-    published: false,
+    published: true,
     updatedAt: UPDATED,
   },
 ];
