@@ -2,6 +2,7 @@ import { env } from "@/env/server";
 import { LeadForm } from "../components/lead-form";
 import { COPY } from "../content";
 import { visibleRows } from "../pseo";
+import { homeJsonLd } from "../pseo/seo";
 import { hubPath, type PseoFamily } from "../pseo/types";
 import { ggBody as body, ggHeadAr as head } from "../shell/gg-fonts";
 import { Footer } from "../shell/gg-shell";
@@ -178,6 +179,15 @@ export function GlossStylePage({ preview = false }: { preview?: boolean }) {
   return (
     <div className={`gg ${head.variable} ${body.variable}`} dir="rtl" lang="ar">
       <MotionInit />
+      {preview ? null : (
+        <script
+          type="application/ld+json"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static, server-built JSON-LD
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(homeJsonLd("ar")).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       {preview ? (
         <div className="gg-bannerlabel">
           <b>معاينة داخلية، مش منشورة.</b> التصميم على نمط GlossGenius، أضيق،

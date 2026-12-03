@@ -2,6 +2,7 @@ import { env } from "@/env/server";
 import { LeadForm } from "../components/lead-form";
 import { COPY } from "../content";
 import { visibleRows } from "../pseo";
+import { homeJsonLd } from "../pseo/seo";
 import { rowPath } from "../pseo/types";
 import { GgShell, shortLabel } from "../shell/gg-shell";
 
@@ -35,7 +36,7 @@ export function GlossStylePageEn() {
   const waHref = `https://wa.me/${env.SALES_WHATSAPP_NUMBER}?text=${encodeURIComponent(c.hero.whatsapp)}`;
   const guides = visibleRows("software");
   return (
-    <GgShell locale="en">
+    <GgShell jsonLd={homeJsonLd("en")} locale="en">
       <main className="gg-en">
         <section className="gg-hero">
           <picture className="gg-hero-media">
