@@ -1,6 +1,6 @@
 # Gateling Atelier as a self-serve SaaS: tenancy, signup, Paymob billing, client migration
 
-Status: **plan for approval, nothing built.** Written 2026-12-03.
+Status: **approved by Megz 2026-12-04, Phase 0 in progress.** Written 2026-12-03.
 Builds on, and does not replace, [`docs/multi-tenant/PLAN.md`](../multi-tenant/PLAN.md) (31 steps, P0-P7) and
 [`docs/self-serve/PLAN.md`](../self-serve/PLAN.md) (free tier, sandbox, manual payment). Where this
 document disagrees with those two, **this one wins** and says so in §9.
@@ -10,8 +10,8 @@ document disagrees with those two, **this one wins** and says so in §9.
 > did **not** cover. The earlier hand-run review is kept in §10 for history. Edits the review made to
 > this document are marked *(autoplan)*.
 >
-> **Not approved to build until Megz answers UC1 and UC2 in §8.** The track page
-> (`gateling.com/docs/focus.md`) still marks atelier SaaS as killed; see §8.
+> **Approved 2026-12-04**, with the answers in the box below. UC1 is closed: the switch is logged in
+> `gateling.com/docs/focus.md` (gateling.com PR #98).
 
 ---
 
@@ -36,6 +36,20 @@ document disagrees with those two, **this one wins** and says so in §9.
    missing legal entity" risk is closed. Still open: whether tokenization (auto-renew, v2) and the
    subscription module are enabled on the account, and which payment methods the live integration
    carries. Build and test in test mode; keep test and live keys apart (§5.4).
+
+### Megz's answers, 2026-12-04 (these win over anything below that disagrees)
+
+| Item | Answer | What it changes |
+|---|---|---|
+| UC1 reopen the killed line | Yes (decision card 2026-12-03) | Logged in `focus.md`, gateling.com PR #98 |
+| UC2 14-day demand check first | **No gate.** Messaging ads will send people to the existing links (`/try`, `/start`, WhatsApp) while Phases 0-3 are built | Funnel events on those pages are still wanted so the ads can be judged; they are not a gate |
+| D6 move the client | **No: the client stays on his own deployment.** | Phase 7 (cutover) is dropped. `client/alkasry` stays as his permanent branch; fixes are cherry-picked |
+| Q5 success and stop numbers | **Do not stop; build it** | No stop criterion; revisit only if Megz asks |
+| Q7 InstaPay | **Paymob does not carry InstaPay.** InstaPay and Vodafone Cash transfers are paid manually and plans are activated by hand | The manual-payment flow and a minimal platform console to mark an invoice paid are **in scope for v1**, next to Paymob checkout |
+| Q8 archived branches | They do not count toward limits | Written into §4 |
+| Q9 adviser review of terms/data law | Yes | Terms and privacy are drafted, reviewed, then published |
+| Tokenization and subscription module on Paymob | **Yes, both enabled** | Billing v2 (auto-renew) is feasible without waiting on Paymob |
+| Q2 VAT | **Not VAT-registered yet** | Receipts, not tax invoices; no VAT line. Revisit at the registration threshold |
 
 ---
 
