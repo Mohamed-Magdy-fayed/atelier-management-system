@@ -47,6 +47,7 @@ document disagrees with those two, **this one wins** and says so in §9.
 | Q5 success and stop numbers | **Do not stop; build it** | No stop criterion; revisit only if Megz asks |
 | Q7 InstaPay | **Paymob does not carry InstaPay.** InstaPay and Vodafone Cash transfers are paid manually and plans are activated by hand | The manual-payment flow and a minimal platform console to mark an invoice paid are **in scope for v1**, next to Paymob checkout |
 | Q8 archived branches | They do not count toward limits | Written into §4 |
+| *Planning gap the ads create* (added by the review) | Ads will send people to a signup that cannot create tenants until Phase 4 | Until Phase 4, `/start` lands as a lead and Megz provisions a managed install by hand (self-serve Phase A). Ad copy and landing pages must not promise "start now" before Phase 4 ships. Phase 0 adds a UTM tag per ad and funnel events on the landing page, `/try` and `/start` |
 | Q9 adviser review of terms/data law | Yes | Terms and privacy are drafted, reviewed, then published |
 | Tokenization and subscription module on Paymob | **Yes, both enabled** | Billing v2 (auto-renew) is feasible without waiting on Paymob |
 | Q2 VAT | **Not VAT-registered yet** | Receipts, not tax invoices; no VAT line. Revisit at the registration threshold |
@@ -312,7 +313,7 @@ this repo; the gates above are what `package.json` actually provides.
 | **4 Signup** | Step 29-30 plus plan limits (`assertWithinPlan`, on every create path including import), onboarding checklist, abuse controls. *(autoplan)* Plus: terms of service and privacy policy pages (ar + en), a tenant data export (CSV/ZIP of its own rows), and a tenant deletion/closure path; see Q9 | ~7 | A stranger can sign up, hit the free limits (also through CSV import), see the upgrade sheet; an owner can export and close their account |
 | **5 Billing v1** | `billing` schema (`entitlements`, `invoices`, `billing_events`), Paymob client (test mode), invoice + checkout, verified webhook, reconciliation job, refund/void handling, daily sweep, billing UI, minimal platform console with manual mark-paid. *(autoplan)* Every UI PR in Phases 4-5 runs `/ui-scan --plan` first and `/ui-scan` on touched files (RTL, i18n, states), as the global rules require. | ~7 | Test-mode payment grants an entitlement; forged, replayed, concurrent-duplicate, out-of-order, late and refunded callbacks behave as the §10 test table says; security review passed |
 | **6 Acceptance** | Step 31 (second real tenant, colliding keys) | 1 | Zero leakage, evidence committed |
-| **7 Client cutover** | Import script, rehearsals, window, domain switch | 1-2 | §6.3 steps 1-6 |
+| **7 Client cutover** *(dropped 2026-12-04, D6)* | Optional later: import script, rehearsals, window, domain switch | 1-2 | §6.3 steps 1-6, only if Megz reopens it |
 | **8 Billing v2** | Saved card + auto-renew, dunning; Postgres RLS; platform console polish | later | Dated, not "someday" |
 
 Rough size: phases 1-3 are the bulk (about 35 PRs, mostly mechanical); phases 0, 4 and 5 about 15 more.
